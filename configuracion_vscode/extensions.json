@@ -1,0 +1,4 @@
+{
+    // 📝 Extensiones que VS Code recomendará instalar al abrir el proyecto.
+    "recommendations": ["ms-python.python", "ms-python.debugpy"]
+}

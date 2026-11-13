@@ -1,0 +1,19 @@
+{
+    // ============================================================
+    // 📁 RUTA : .vscode/settings.json
+    // 📌 ARCHIVO: settings.json
+    // 📝 RESUMEN: Configuración de VS Code para MingaAgua: usa el Python
+    //             del entorno .venv y activa las pruebas con pytest.
+    // ============================================================
+    "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": ["tests"],
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+    "files.encoding": "utf8",
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.pytest_cache": true
+    }
+}

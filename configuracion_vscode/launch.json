@@ -1,0 +1,36 @@
+{
+    // ============================================================
+    // 📁 RUTA : .vscode/launch.json
+    // 📌 ARCHIVO: launch.json
+    // 📝 RESUMEN: Configuraciones de ejecución (F5) de MingaAgua:
+    //             abrir la app, el diagnóstico de conexión y las pruebas.
+    // ============================================================
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "▶ MingaAgua (abrir la app)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "🔌 Probar conexión con Supabase",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/probar_conexion.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "🧪 Pruebas automáticas (pytest)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

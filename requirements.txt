@@ -1,0 +1,26 @@
+# ============================================================
+# 📁 RUTA : requirements.txt
+# 📌 ARCHIVO: requirements.txt
+# 📝 RESUMEN: Librerías de Python que necesita MingaAgua.
+#             Instalar con:  pip install -r requirements.txt
+# 👥 AUTORES : Equipo MingaAgua — UEES, Ingeniería de Software II (2026)
+#             Alvear Mora, Odeth Anai
+#             Bejar Martillo, Daniel Fabricio
+#             Quichimbo Collaguazo, Pablo Gonzalo (Scrum Master)
+#             Quimi Cobos, Andrés Alberto
+#             Zambrano Salazar, Lirys Nayely
+# ============================================================
+#
+# ¿Para qué sirve cada librería?
+#   supabase       → conectarse a la base de datos y al inicio de sesión en la nube
+#   flet           → interfaz gráfica adaptable (escritorio, tablet y celular)
+#   fpdf2          → generar los reportes en PDF
+#   python-dotenv  → leer las claves desde el archivo .env
+#   pytest         → ejecutar las pruebas automáticas
+# Las versiones están fijas (==) para que a todo el equipo le funcione igual.
+# ============================================================
+supabase==2.34.0
+flet==1.0.5
+fpdf2==2.8.3
+python-dotenv==1.0.1
+pytest==8.3.4
