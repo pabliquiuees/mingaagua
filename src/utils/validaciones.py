@@ -5,6 +5,8 @@
 #             cédula ecuatoriana con dígito verificador, teléfono,
 #             nombres, período AAAA-MM, lecturas y valores de tarifa.
 #             Cada función devuelve (es_valido, mensaje_de_error).
+#             (Sprint 4) Se agrega el MAPA DE VALIDACIONES: para cada
+#             campo, dónde se valida en sus tres niveles.
 # 👥 AUTORES : Equipo MingaAgua — UEES, Ingeniería de Software II (2026)
 #             Alvear Mora, Odeth Anai
 #             Bejar Martillo, Daniel Fabricio
@@ -22,6 +24,52 @@
 #   (True, "")                          → el dato está bien
 #   (False, "La cédula debe tener...")  → el dato está mal y por qué
 # La pantalla muestra ese mensaje tal cual al usuario (RNF03: mensajes claros).
+# ============================================================
+# ============================================================
+# MAPA DE VALIDACIONES (Sprint 4) — cómo se protege cada dato
+# ============================================================
+# Cada dato pasa por TRES niveles. Si uno falla, el dato no se guarda.
+#
+#   NIVEL 1 · AL ESCRIBIR (pantalla)
+#     Filtro de entrada: en cada tecla o texto pegado, limpiar_entrada()
+#     quita los caracteres no permitidos, corta al máximo de caracteres y
+#     convierte el correo a minúsculas (y el medidor a mayúsculas).
+#     Dónde: FILTROS, limpiar_entrada() y campo() en src/utils/ui.py; cada pantalla
+#     elige el filtro al crear el campo: ui.campo(..., filtro=..., max_largo=...).
+#     Ejemplo: en la cédula se escribe «17a1» y en pantalla queda «171».
+#
+#   NIVEL 2 · AL GUARDAR (reglas de negocio, este archivo)
+#     Las funciones de abajo revisan el dato completo: formato, longitud y
+#     reglas del negocio (dígito verificador, provincia, mes válido…).
+#     Las llaman los servicios ANTES de enviar nada a la base de datos.
+#
+#   NIVEL 3 · EN LA BASE DE DATOS (Supabase / PostgreSQL)
+#     Restricciones check y unique de database/01_tablas.sql. Aunque alguien
+#     se saltara la aplicación, la base rechaza el dato inválido.
+#
+# CAMPO                 NIVEL 1 (filtro)    NIVEL 2 (función → quién la llama)                    NIVEL 3 (base de datos)
+# --------------------  ------------------  ----------------------------------------------------  ------------------------------------
+# Cédula (socios)       digitos, máx. 10    validar_cedula → socios/servicio_socios.py            unique + check ^[0-9]{10}$
+#                                           (_validar_datos): 10 dígitos, provincia 01-24 o 30,
+#                                           tercer dígito < 6 y dígito verificador módulo 10
+# Nombres y apellidos   letras, máx. 80     validar_nombre → socios/servicio_socios.py            not null
+# Teléfono              digitos, máx. 10    validar_telefono → socios/servicio_socios.py          (opcional)
+#                                           celular 09XXXXXXXX o convencional 0XXXXXXXX
+# Sector / barrio       texto, máx. 80      (texto libre; se guarda vacío como nulo)              —
+# N.º de medidor        codigo, máx. 30     asignar_medidor → socios/servicio_socios.py:          unique (no se repite)
+#                                           socio activo y número que no se repita
+# Período AAAA-MM       periodo, máx. 7     validar_periodo → lecturas/servicio_lecturas.py       check ^[0-9]{4}-(0[1-9]|1[0-2])$
+#                                           y reportes/vista_reportes.py
+# Lectura actual (m³)   decimal, máx. 10    convertir_numero + validar_lectura →                  check lectura_actual >= anterior
+#                                           lecturas/servicio_lecturas.py (no menor que la        unique (medidor, período)
+#                                           anterior)
+# Tarifa (USD y m³)     decimal / digitos   convertir_numero → cobros/servicio_cobros.py          check valor >= 0;
+#                                                                                                 una sola tarifa activa
+# Correo (ingreso)      correo, minúsc.    validar_correo → login/servicio_auth.py               (lo valida Supabase Auth)
+# Contraseña            máx. 64             la verifica Supabase Auth                             —
+#
+# PRUEBAS AUTOMÁTICAS que demuestran cada nivel:
+#   Nivel 1 → tests/test_filtros_entrada.py   Nivel 2 → tests/test_validaciones.py
 # ============================================================
 
 import re                   # expresiones regulares: patrones de texto

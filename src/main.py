@@ -7,6 +7,7 @@
 #             corre en escritorio (Windows/macOS/Linux), tablet y celular.
 # CÓMO SE EJECUTA: desde la carpeta raíz con  python main.py
 #   (ver main.py de la raíz para celular, tablet e instaladores).
+#             (Sprint 4, CC-06) Aplica el tema visual general ui.tema().
 # 👥 AUTORES : Equipo MingaAgua — UEES, Ingeniería de Software II (2026)
 #             Alvear Mora, Odeth Anai
 #             Bejar Martillo, Daniel Fabricio
@@ -97,7 +98,10 @@ def main(page: ft.Page) -> None:
     config.configurar_logs()
     page.title = f"{config.APP_NOMBRE} · {config.NOMBRE_JUNTA}"   # título de la ventana
     page.theme_mode = ft.ThemeMode.LIGHT                           # siempre modo claro
-    page.theme = ft.Theme(color_scheme_seed=ui.COLOR_PRIMARIO)     # paleta a partir del verde del logo
+    # (Sprint 4, CC-06) Tema general: paleta a partir del verde del logo y estilo
+    # uniforme de botones, menú y diálogos (ver ui.tema()). Antes era solo
+    # ft.Theme(color_scheme_seed=ui.COLOR_PRIMARIO).
+    page.theme = ui.tema()
     page.bgcolor = ui.COLOR_FONDO
     page.padding = 0
     # En escritorio existe page.window: se fija un tamaño mínimo para que la

@@ -44,6 +44,7 @@ En el menú de la aplicación, los módulos de sprints futuros muestran en qué 
 2. Abra **`.env`** con el Bloc de notas y pegue la URL y la clave **pública** de Supabase (la pide al Scrum Master por privado, nunca en el grupo).
 3. Doble clic en **`2_PROBAR_CONEXION.bat`**: confirma la conexión.
 4. Doble clic en **`3_EJECUTAR_APP.bat`**: abre MingaAgua.
+5. (Sprint 4) Doble clic en **`5_EJECUTAR_WEB.bat`**: abre MingaAgua como página web en el navegador (http://localhost:8550).
 
 Requisitos: Python 3.12 o superior e internet.
 

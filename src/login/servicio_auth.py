@@ -4,6 +4,8 @@
 # 📝 RESUMEN: Inicio y cierre de sesión con Supabase Auth (RF01, HU01,
 #             RNF01). Tras validar la contraseña, lee el perfil para
 #             conocer el rol y bloquea a usuarios desactivados.
+#             (Sprint 4, versión web) Al cerrar sesión también se libera
+#             el cliente de Supabase de ese navegador.
 # 👥 AUTORES : Equipo MingaAgua — UEES, Ingeniería de Software II (2026)
 #             Alvear Mora, Odeth Anai
 #             Bejar Martillo, Daniel Fabricio
@@ -28,7 +30,7 @@
 # ============================================================
 
 from src import sesion
-from src.conexion import obtener_cliente
+from src.conexion import liberar_cliente, obtener_cliente
 from src.utils.mensajes import mensaje_amigable
 from src.utils.validaciones import validar_correo
 
@@ -95,3 +97,6 @@ def cerrar_sesion() -> None:
         pass
     # Se olvida el usuario en memoria (aunque falle internet).
     sesion.cerrar()
+    # (Sprint 4, versión web) Se libera el cliente de este navegador; en
+    # escritorio no hace nada.
+    liberar_cliente()

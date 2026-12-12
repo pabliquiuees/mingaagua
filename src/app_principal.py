@@ -1,7 +1,6 @@
 # ============================================================
-# 📁 RUTA : app_principal_sprint2.py  (se copia como src/app_principal.py
-#           dentro de C:\UEES\mingaagua-repo con 5_PREPARAR_REPO_SPRINT2.bat)
-# 📌 ARCHIVO: app_principal_sprint2.py
+# 📁 RUTA : src/app_principal.py
+# 📌 ARCHIVO: app_principal.py
 # 📝 RESUMEN: Pantalla principal después del inicio de sesión (RF01, HU01)
 #             con diseño adaptable. Muestra SOLO los módulos del rol:
 #               · Celular   (< 600 px): barra superior + menú inferior.
@@ -15,6 +14,18 @@
 #             (el curso tiene 4 sprints) aparecen como «Planificado para el Sprint N», con sus
 #             historias de usuario. Así el incremento funciona completo
 #             (ingreso → menú por rol → cerrar sesión) sin adelantar trabajo.
+#             VERSIÓN DEL SPRINT 3 (29/11/2026): Socios (HU02 y HU03) y
+#             Lecturas (HU04) ya son pantallas reales (VistaSocios y
+#             VistaLecturas). Cobros, Tarifa y Reportes siguen como
+#             «Planificado para el Sprint 4».
+#             VERSIÓN DEL SPRINT 4 (13/12/2026): Cobros (HU06), Tarifa (HU05)
+#             y Reportes en PDF (HU07) ya son pantallas reales (VistaCobros,
+#             VistaTarifas y VistaReportes). Todos los campos tienen filtros
+#             de entrada (ver FILTROS en src/utils/ui.py). Se conserva
+#             VistaPlanificada para futuros módulos.
+#             (Sprint 4, CC-06) Diseño del menú lateral mejorado: tarjeta
+#             del usuario con sus iniciales, nombre y rol, y botones
+#             «Acerca de» y «Salir» con texto.
 # 👥 AUTORES : Equipo MingaAgua — UEES, Ingeniería de Software II (2026)
 #             Alvear Mora, Odeth Anai
 #             Bejar Martillo, Daniel Fabricio
@@ -49,6 +60,11 @@
 import flet as ft
 
 from src import config, sesion
+from src.cobros.vista_cobros import VistaCobros
+from src.cobros.vista_tarifas import VistaTarifas
+from src.lecturas.vista_lecturas import VistaLecturas
+from src.reportes.vista_reportes import VistaReportes
+from src.socios.vista_socios import VistaSocios
 from src.utils import ui
 
 
@@ -88,21 +104,13 @@ def planificado(titulo: str, sprint: str, historias: str, descripcion: str):
 # Para agregar un módulo nuevo basta con añadir una línea aquí y su
 # permiso en src/sesion.py.
 MODULOS = [
-    ("socios", "Socios", ft.Icons.PEOPLE_OUTLINE, ft.Icons.PEOPLE,
-     planificado("Socios y medidores", "Sprint 3", "HU02 · HU03",
-                 "Registro de socios con validación de cédula y asignación de medidores.")),
-    ("lecturas", "Lecturas", ft.Icons.SPEED_OUTLINED, ft.Icons.SPEED,
-     planificado("Registro de lecturas", "Sprint 3", "HU04",
-                 "Lectura mensual de cada medidor y cálculo del consumo en m³.")),
-    ("cobros", "Cobros", ft.Icons.PAYMENTS_OUTLINED, ft.Icons.PAYMENTS,
-     planificado("Cobro de planillas", "Sprint 4", "HU06",
-                 "Cálculo de la planilla con la tarifa activa y registro del pago.")),
-    ("tarifas", "Tarifa", ft.Icons.TUNE_OUTLINED, ft.Icons.TUNE,
-     planificado("Configuración de la tarifa", "Sprint 4", "HU05",
-                 "Valor base, m³ incluidos y valor por m³ adicional aprobados por la asamblea.")),
-    ("reportes", "Reportes", ft.Icons.DESCRIPTION_OUTLINED, ft.Icons.DESCRIPTION,
-     planificado("Reportes en PDF", "Sprint 4", "HU07",
-                 "Reporte de deudores y de recaudación mensual para la asamblea.")),
+    # Sprint 3: pantallas reales de HU02 y HU03 (Socios y medidores) y HU04 (Lecturas).
+    ("socios", "Socios", ft.Icons.PEOPLE_OUTLINE, ft.Icons.PEOPLE, VistaSocios),
+    ("lecturas", "Lecturas", ft.Icons.SPEED_OUTLINED, ft.Icons.SPEED, VistaLecturas),
+    # Sprint 4: pantallas reales de HU06 (Cobros), HU05 (Tarifa) y HU07 (Reportes en PDF).
+    ("cobros", "Cobros", ft.Icons.PAYMENTS_OUTLINED, ft.Icons.PAYMENTS, VistaCobros),
+    ("tarifas", "Tarifa", ft.Icons.TUNE_OUTLINED, ft.Icons.TUNE, VistaTarifas),
+    ("reportes", "Reportes", ft.Icons.DESCRIPTION_OUTLINED, ft.Icons.DESCRIPTION, VistaReportes),
 ]
 
 # Nombre legible de cada rol para mostrarlo en el menú.
@@ -182,22 +190,53 @@ class PantallaPrincipal:
                               for m in self.modulos],
                 # Parte de abajo del menú: usuario y rol (solo en escritorio),
                 # botón «Acerca de» y botón para cerrar sesión.
-                trailing=ft.Column([
-                    ui.texto(self.usuario.nombres if extendido else "", ui.TAM_PEQUENO, negrita=True),
-                    ui.texto(NOMBRE_ROL.get(self.usuario.rol, self.usuario.rol) if extendido else "",
-                             ui.TAM_PEQUENO, color=ui.COLOR_SECUNDARIO),
-                    ft.IconButton(icon=ft.Icons.INFO_OUTLINE, icon_color=ui.COLOR_PRIMARIO,
-                                  tooltip="Acerca de MingaAgua",
-                                  on_click=lambda _e: ui.mostrar_acerca_de(self.page)),
-                    ft.IconButton(icon=ft.Icons.LOGOUT, icon_color=ui.COLOR_ERROR,
-                                  tooltip="Cerrar sesión", on_click=lambda _e: self._salir()),
-                ], horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=4),
+                # (Sprint 4, CC-06) Tarjeta del usuario: iniciales en un círculo,
+                # nombre y rol (escritorio), y botones con texto para que se
+                # entienda qué hace cada uno. En tablet solo se ven los íconos.
+                trailing=self._bloque_usuario(extendido),
                 on_change=self._cambiar_modulo,
             )
             # Menú | línea divisoria | pantalla del módulo.
             self.control.content = ft.Row(
                 [menu, ft.VerticalDivider(width=1), self._cuerpo()], expand=True, spacing=0,
             )
+
+    def _bloque_usuario(self, extendido: bool) -> ft.Control:
+        # (Sprint 4, CC-06) Parte de abajo del menú lateral.
+        # Iniciales del usuario: "Pablo Quichimbo" → "PQ".
+        iniciales = "".join(p[0] for p in (self.usuario.nombres or "?").split()[:2]).upper()
+        avatar = ft.CircleAvatar(content=ft.Text(iniciales, size=ui.TAM_PEQUENO, weight=ft.FontWeight.BOLD,
+                                                 color=ui.COLOR_PRIMARIO),
+                                 bgcolor=ui.COLOR_PRIMARIO_CLARO, radius=18)
+        acerca = lambda _e: ui.mostrar_acerca_de(self.page)   # noqa: E731
+        if not extendido:
+            # Tablet: menú angosto, solo íconos.
+            return ft.Column([
+                avatar,
+                ft.IconButton(icon=ft.Icons.INFO_OUTLINE, icon_color=ui.COLOR_PRIMARIO,
+                              tooltip="Acerca de MingaAgua", on_click=acerca),
+                ft.IconButton(icon=ft.Icons.LOGOUT, icon_color=ui.COLOR_ERROR,
+                              tooltip="Cerrar sesión", on_click=lambda _e: self._salir()),
+            ], horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=4)
+        # Escritorio: tarjeta con nombre y rol, y dos botones con texto.
+        return ft.Container(
+            content=ft.Column([
+                ft.Row([avatar, ft.Column([
+                    ui.texto(self.usuario.nombres, ui.TAM_PEQUENO, negrita=True),
+                    ui.texto(NOMBRE_ROL.get(self.usuario.rol, self.usuario.rol), ui.TAM_PEQUENO,
+                             color=ui.COLOR_SECUNDARIO),
+                ], spacing=0, tight=True)], spacing=10),
+                ft.Row([
+                    ft.TextButton(content="Acerca de", icon=ft.Icons.INFO_OUTLINE, on_click=acerca),
+                    ft.TextButton(content="Salir", icon=ft.Icons.LOGOUT,
+                                  style=ft.ButtonStyle(color=ui.COLOR_ERROR),
+                                  on_click=lambda _e: self._salir()),
+                ], spacing=0),
+            ], spacing=6, tight=True),
+            width=200, padding=ft.Padding.all(10), margin=ft.Margin.only(top=16),
+            bgcolor=ui.COLOR_FONDO, border_radius=ft.BorderRadius.all(12),
+            border=ft.Border.all(1, ui.COLOR_BORDE),
+        )
 
     def ajustar(self) -> None:
         """Se llama cuando cambia el tamaño de la ventana o se gira la tablet/celular."""

@@ -3,6 +3,8 @@
 # 📌 ARCHIVO: .gitignore
 # 📝 RESUMEN: Archivos que Git no debe subir: claves (.env), entornos
 #             virtuales, cachés, registros y PDF generados.
+#             (Sprint 4, versión web) Tampoco los PDF temporales que la
+#             versión web publica en assets/descargas.
 # 👥 AUTORES : Equipo MingaAgua — UEES, Ingeniería de Software II (2026)
 #             Alvear Mora, Odeth Anai
 #             Bejar Martillo, Daniel Fabricio
@@ -15,6 +17,8 @@
 # .venv/ venv/         → entorno virtual: cada uno crea el suyo
 # __pycache__/ *.pyc   → archivos que Python genera solo
 # logs/ reportes_generados/ → se generan al usar la aplicación
+# assets/descargas/    → (Sprint 4) PDF temporales de la versión web
+# build/ *.apk         → (Sprint 4) carpeta y instalador que genera «flet build apk»
 # ============================================================
 .env
 .venv/
@@ -28,3 +32,6 @@ reportes_generados/
 .idea/
 .DS_Store
 Thumbs.db
+assets/descargas/
+build/
+*.apk

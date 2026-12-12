@@ -1,0 +1,70 @@
+# ============================================================
+# 📁 RUTA : pyproject.toml
+# 📌 ARCHIVO: pyproject.toml
+# 📝 RESUMEN: (Sprint 4, app de celular) Datos del proyecto para generar
+#             el instalador de Android (.apk) con «flet build apk».
+#             Indica las librerías que van dentro del celular, el nombre
+#             de la app, qué archivos se empaquetan y cuáles no.
+# 👥 AUTORES : Equipo MingaAgua — UEES, Ingeniería de Software II (2026)
+#             Alvear Mora, Odeth Anai
+#             Bejar Martillo, Daniel Fabricio
+#             Quichimbo Collaguazo, Pablo Gonzalo (Scrum Master)
+#             Quimi Cobos, Andrés Alberto
+#             Zambrano Salazar, Lirys Nayely
+# ============================================================
+#
+# ¿POR QUÉ ESTE ARCHIVO SI YA EXISTE requirements.txt?
+# requirements.txt sirve para la computadora (incluye pytest y flet-web).
+# Al celular solo deben ir las librerías que la app usa al funcionar; si
+# existe este archivo, «flet build» toma estas dependencias e ignora
+# requirements.txt. Las versiones son las mismas, fijas (==).
+#
+# ¿Y EL ARCHIVO .env?
+# Flet NO empaqueta el .env por defecto. La app lo necesita para conectarse
+# a Supabase, por eso se incluye con include = [".env"]. Solo lleva la
+# dirección del proyecto y la clave pública (anon), que está protegida por
+# la seguridad por fila (RLS) de la base. El .env sigue sin subirse a GitHub.
+# ============================================================
+
+[project]
+name = "mingaagua"
+version = "1.0.0"
+description = "Sistema de gestión para una junta administradora de agua potable rural"
+requires-python = ">=3.12"
+dependencies = [
+    "flet==1.0.5",
+    "supabase==2.34.0",
+    "fpdf2==2.8.3",
+    "python-dotenv==1.0.1",
+]
+
+[tool.flet]
+org = "ec.edu.uees"          # con el nombre forma el identificador ec.edu.uees.mingaagua
+product = "MingaAgua"        # nombre que aparece debajo del ícono en el celular
+company = "Equipo MingaAgua · UEES"
+copyright = "© 2026 Equipo MingaAgua · UEES"
+
+[tool.flet.app]
+path = "."                   # main.py está en la raíz del proyecto
+include = [".env"]           # empaquetar el .env (Flet lo excluye por defecto)
+exclude = [                  # lo que NO va al celular
+    "tests",
+    "logs",
+    "reportes_generados",
+    "respaldos",
+    "assets/descargas",
+    "web.py",
+    "pytest.ini",
+    "requirements.txt",
+    "1_INSTALAR.bat",
+    "2_PROBAR_CONEXION.bat",
+    "3_EJECUTAR_APP.bat",
+    "4_CONFIGURAR_VSCODE.bat",
+    "5_EJECUTAR_WEB.bat",
+    "6_GENERAR_APK.bat",
+    "probar_conexion.py",
+    "configuracion_vscode",
+    "database",
+    "README.md",
+    "MingaAgua.apk",
+]

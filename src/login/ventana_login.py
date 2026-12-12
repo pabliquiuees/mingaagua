@@ -7,6 +7,10 @@
 #             420 px en tablet/escritorio. Si los datos son correctos
 #             llama a `al_ingresar(usuario)`; si no, muestra el motivo.
 #             Debajo muestra el equipo de desarrollo del proyecto.
+#             (Sprint 4) Filtros de entrada: el correo no acepta espacios
+#             ni caracteres no válidos; límite de caracteres en ambos campos.
+#             (Sprint 4, CC-06) Diseño mejorado: tarjeta con borde y sombra,
+#             subtítulo del sistema y botón de ingreso de ancho completo.
 # 👥 AUTORES : Equipo MingaAgua — UEES, Ingeniería de Software II (2026)
 #             Alvear Mora, Odeth Anai
 #             Bejar Martillo, Daniel Fabricio
@@ -45,12 +49,15 @@ class PantallaLogin:
 
         # --- Controles del formulario ---
         # Al presionar Enter en el correo, el cursor salta a la contraseña.
+        # Filtro de entrada (Sprint 4): solo letras sin tilde, números y @ . _ + -
         self.correo = ui.campo("Correo electrónico", col={"xs": 12},
-                               al_enter=lambda _e: self.contrasena.focus())
+                               al_enter=lambda _e: self.contrasena.focus(),
+                               filtro="correo", max_largo=100)
         self.correo.keyboard_type = ft.KeyboardType.EMAIL   # teclado con @ en el celular
         # Al presionar Enter en la contraseña, se intenta ingresar.
         self.contrasena = ui.campo("Contraseña", clave=True, col={"xs": 12},
-                                   al_enter=lambda _e: self._ingresar())
+                                   al_enter=lambda _e: self._ingresar(),
+                                   max_largo=64)
         self.mensaje = ft.Text("", color=ui.COLOR_ERROR, size=ui.TAM_PEQUENO)  # errores en rojo
         self.boton = ft.FilledButton(content="Ingresar", on_click=lambda _e: self._ingresar(),
                                      bgcolor=ui.COLOR_PRIMARIO, col={"xs": 12})
@@ -61,13 +68,23 @@ class PantallaLogin:
             [
                 ui.logo(300),
                 ui.texto(config.NOMBRE_JUNTA, ui.TAM_NORMAL, color=ui.COLOR_SECUNDARIO),
+                # (Sprint 4, CC-06) Subtítulo que explica qué es el sistema.
+                ui.texto("Sistema de gestión de agua potable", ui.TAM_PEQUENO, negrita=True,
+                         color=ui.COLOR_PRIMARIO),
                 ft.ResponsiveRow([self.correo, self.contrasena, self.boton], run_spacing=12),
                 ft.Row([self.cargando, self.mensaje], alignment=ft.MainAxisAlignment.CENTER),
             ],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=12, tight=True,
         )
+        # (Sprint 4, CC-06) Borde suave, sombra y una franja verde arriba.
         self.tarjeta = ft.Container(content=formulario, padding=ft.Padding.all(28),
-                                    bgcolor=ft.Colors.WHITE, border_radius=ft.BorderRadius.all(16))
+                                    bgcolor=ft.Colors.WHITE, border_radius=ft.BorderRadius.all(16),
+                                    border=ft.Border(top=ft.BorderSide(5, ui.COLOR_PRIMARIO),
+                                                     left=ft.BorderSide(1, ui.COLOR_BORDE),
+                                                     right=ft.BorderSide(1, ui.COLOR_BORDE),
+                                                     bottom=ft.BorderSide(1, ui.COLOR_BORDE)),
+                                    shadow=ft.BoxShadow(blur_radius=24, offset=ft.Offset(0, 6),
+                                                        color="#1F0F2A3A"))
         # Créditos del equipo debajo de la tarjeta (ver ui.creditos_equipo).
         self.creditos = ft.Container(content=ui.creditos_equipo())
         # La fila de ancho completo centra la tarjeta en tablet y escritorio.

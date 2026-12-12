@@ -14,6 +14,7 @@
 # ¿Para qué sirve cada librería?
 #   supabase       → conectarse a la base de datos y al inicio de sesión en la nube
 #   flet           → interfaz gráfica adaptable (escritorio, tablet y celular)
+#   flet-web       → (Sprint 4) publicar la app como página web (web.py)
 #   fpdf2          → generar los reportes en PDF
 #   python-dotenv  → leer las claves desde el archivo .env
 #   pytest         → ejecutar las pruebas automáticas
@@ -21,6 +22,7 @@
 # ============================================================
 supabase==2.34.0
 flet==1.0.5
+flet-web==1.0.5
 fpdf2==2.8.3
 python-dotenv==1.0.1
 pytest==8.3.4
